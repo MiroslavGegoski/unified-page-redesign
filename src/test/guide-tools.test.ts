@@ -19,11 +19,26 @@ describe('Guide tools', () => {
     expect(selectedPayments(names).map(p => p.name)).toEqual(names);
     for (const name of names) expect(selectedPayments([name]).map(p => p.name)).toEqual([name]);
   });
-  it('recommends a game type from both answers', () => {
-    expect(recommendGame('cards', 'demo')?.title).toBe('Blackjack');
-    expect(recommendGame('wheel', 'live')?.title).toBe('Roulette');
-    expect(recommendGame('reels', 'demo')?.title).toBe('Online pokies');
-    expect(recommendGame('', 'demo')).toBeNull();
+  it.each([
+    ['cards', 'simple', 'Baccarat'],
+    ['cards', 'features', 'Blackjack'],
+    ['wheel', 'simple', 'Classic roulette'],
+    ['wheel', 'features', 'Feature roulette'],
+    ['reels', 'simple', 'Classic pokies'],
+    ['reels', 'features', 'Feature-rich pokies'],
+  ])('uses the complexity preference for %s / %s', (style, complexity, title) => {
+    for (const experience of ['demo', 'live']) expect(recommendGame(style, experience, complexity)?.title).toBe(title);
+  });
+  it('requires valid answers to all three questions', () => {
+    expect(recommendGame('', 'demo', 'simple')).toBeNull();
+    expect(recommendGame('cards', '', 'simple')).toBeNull();
+    expect(recommendGame('cards', 'demo', '')).toBeNull();
+    expect(recommendGame('cards', 'demo', 'invalid')).toBeNull();
+  });
+  it('respects demo and live preferences without suggesting live-dealer pokies', () => {
+    expect(recommendGame('cards', 'demo', 'simple')?.description).toContain('demo version');
+    expect(recommendGame('cards', 'live', 'features')?.description).toContain('live dealer table');
+    expect(recommendGame('reels', 'live', 'features')?.description).toContain('Pokies do not use a live dealer');
   });
   it('searches provider names and known games ignoring case and apostrophes', () => {
     expect(searchProviders('STARburst').map(p => p.name)).toEqual(['NetEnt']);

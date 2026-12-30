@@ -8,15 +8,23 @@ export function calculateWagering(amount: string, multiplier: string): number | 
   return Number.isFinite(a) && Number.isFinite(m) && a >= 0 && m >= 0 && Number.isFinite(result) ? result : null;
 }
 
-export function recommendGame(style: string, experience: string) {
-  if (!['cards', 'reels', 'wheel'].includes(style) || !['demo', 'live'].includes(experience)) return null;
-  const title = style === 'cards' ? 'Blackjack' : style === 'wheel' ? 'Roulette' : 'Online pokies';
-  const description = style === 'reels'
-    ? 'Explore classic reels or modern bonus features. Start with demo play to learn the game.'
+export function recommendGame(style: string, experience: string, complexity: string) {
+  if (!['cards', 'reels', 'wheel'].includes(style) || !['demo', 'live'].includes(experience) || !['simple', 'features'].includes(complexity)) return null;
+  const simple = complexity === 'simple';
+  const title = style === 'cards' ? (simple ? 'Baccarat' : 'Blackjack')
+    : style === 'wheel' ? (simple ? 'Classic roulette' : 'Feature roulette')
+    : (simple ? 'Classic pokies' : 'Feature-rich pokies');
+  const preference = style === 'cards'
+    ? (simple ? 'Explore baccarat for fewer player decisions.' : 'Explore blackjack if you enjoy making decisions during each hand.')
+    : style === 'wheel'
+      ? (simple ? 'Explore a standard roulette table without extra bonus mechanics.' : 'Explore roulette variants with additional features. Read their specific rules and payouts first.')
+      : (simple ? 'Explore classic reels with straightforward paylines.' : 'Explore modern pokies with bonus rounds and additional mechanics. Read the game rules first.');
+  const mode = style === 'reels'
+    ? 'Start with demo play to learn the game. Pokies do not use a live dealer.'
     : experience === 'live'
       ? 'Explore a live dealer table for a more social experience. Live games usually require real money.'
-      : 'Try a demo version to learn the rules without using real money.';
-  return { title, description };
+      : 'Try a demo version where available to learn the rules without using real money.';
+  return { title, description: `${preference} ${mode}` };
 }
 
 export const knownGames: Record<string, string[]> = {
