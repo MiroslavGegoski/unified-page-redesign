@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { calculateWagering, recommendGame, searchProviders, selectedPayments } from '@/lib/guide-tools';
+describe('Guide tools', () => {
+  it('multiplies bonus by wagering requirement', () => {
+    expect(calculateWagering('50', '25')).toBe(1250);
+    expect(calculateWagering('100', '0')).toBe(0);
+    expect(calculateWagering('12.5', '2')).toBe(25);
+  });
+  it('rejects empty, negative and non-finite inputs', () => {
+    for (const input of ['', '-1', 'abc', 'Infinity']) expect(calculateWagering(input, '25')).toBeNull();
+    expect(calculateWagering('50', '-1')).toBeNull();
+  });
+  it('compares exactly the selected methods', () => {
+    expect(selectedPayments(['Visa', 'PayID']).map(p => p.name)).toEqual(['Visa', 'PayID']);
+    expect(selectedPayments([])).toEqual([]);
+  });
+  it('recommends a game type from both answers', () => {
+    expect(recommendGame('cards', 'demo')?.title).toBe('Blackjack');
+    expect(recommendGame('wheel', 'live')?.title).toBe('Roulette');
+    expect(recommendGame('reels', 'demo')?.title).toBe('Online pokies');
+    expect(recommendGame('', 'demo')).toBeNull();
+  });
+  it('searches provider names and known games ignoring case and apostrophes', () => {
+    expect(searchProviders('STARburst').map(p => p.name)).toEqual(['NetEnt']);
+    expect(searchProviders("play'n go").map(p => p.name)).toEqual(['Play’N Go']);
+    expect(searchProviders('missing game')).toEqual([]);
+    expect(searchProviders('')).toHaveLength(6);
+  });
+});

@@ -1,9 +1,11 @@
+import { z } from "zod";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { GuidePage } from "@/components/guide-page";
 import { providersPage } from "@/lib/guide-content";
 
 export const Route = createFileRoute("/providers")({
+  validateSearch: z.object({ q: z.string().optional().catch(undefined) }),
   head: () => ({
     meta: [
       { title: "Casino Software Providers | NoHouse Casinos" },

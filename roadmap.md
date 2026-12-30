@@ -7,6 +7,6 @@
 
 ## New page features
 
-- [ ] Confirm which proposed features the user wants on Bonuses, Payments, Games and Providers (waiting for their selection).
-- [ ] Add the selected features while preserving the shared premium design.
-- [ ] Test the selected interactions and verify their desktop and mobile presentation.
+- [x] Confirm all four proposed features.
+- [x] Add all four selected features while preserving the shared premium design.
+- [x] Test all four interactions, calculation validation, empty states, search reload and desktop/mobile presentation.

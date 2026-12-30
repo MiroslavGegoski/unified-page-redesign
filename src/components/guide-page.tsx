@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { GuideTools } from "@/components/guide-tools";
 import { CasinoOffers } from "@/components/casino-offers";
 import {
   Accordion,
@@ -29,6 +30,7 @@ const pageIcons: Record<GuidePageData["icon"], LucideIcon> = {
 export function GuidePage({ data }: { data: GuidePageData }) {
   const Icon = pageIcons[data.icon];
   const tableOfContents = [
+    { id: "interactive-tool", label: "Interactive guide" },
     { id: "top-offers", label: "Top offers" },
     ...data.sections.map((section) => ({ id: section.id, label: section.title })),
     { id: "faqs", label: "FAQs" },
@@ -93,6 +95,8 @@ export function GuidePage({ data }: { data: GuidePageData }) {
           </div>
         </div>
       </section>
+
+      <GuideTools key={data.icon} kind={data.icon} />
 
       <section id="top-offers" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-8 grid gap-4 sm:flex sm:items-end sm:justify-between">
