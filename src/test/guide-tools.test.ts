@@ -31,4 +31,14 @@ describe('Guide tools', () => {
     expect(searchProviders('missing game')).toEqual([]);
     expect(searchProviders('')).toHaveLength(6);
   });
+  it.each([
+    ['Microgaming', ['Thunderstruck II', 'Immortal Romance', 'Jurassic Park']],
+    ['Evolution Gaming', ['Funky Time', 'First Person XXXtreme Lightning Roulette', 'Monopoly Roulette']],
+    ['Pragmatic Play', ['Big Bass Bonanza', 'Sugar Rush', 'Wolf Gold']],
+    ['NetEnt', ['Dead or Alive 2', 'Twin Spin', 'Blood Suckers']],
+    ['Play’N Go', ['Rise of Olympus', 'Fire Joker', 'Legacy of Dead']],
+    ['IGT', ['Da Vinci Diamonds', 'Siberian Storm', 'Double Diamond']],
+  ])('finds additional titles for %s', (provider, games) => {
+    for (const game of games) expect(searchProviders(game).map(p => p.name)).toEqual([provider]);
+  });
 });

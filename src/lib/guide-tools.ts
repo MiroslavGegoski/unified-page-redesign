@@ -20,12 +20,12 @@ export function recommendGame(style: string, experience: string) {
 }
 
 export const knownGames: Record<string, string[]> = {
-  Microgaming: ['Mega Moolah'],
-  'Evolution Gaming': ['Dream Catcher', 'Monopoly Live', 'Crazy Time', 'Lightning Roulette'],
-  'Pragmatic Play': ['Sweet Bonanza', 'Gates of Olympus', 'The Dog House', 'Gems Bonanza'],
-  NetEnt: ['Starburst', 'Gonzo’s Quest'],
-  'Play’N Go': ['Book of Dead', 'Reactoonz'],
-  IGT: ['Cleopatra', 'Wheel of Fortune', 'MegaJackpots'],
+  Microgaming: ['Mega Moolah', 'Thunderstruck II', 'Immortal Romance', 'Jurassic Park'],
+  'Evolution Gaming': ['Dream Catcher', 'Monopoly Live', 'Crazy Time', 'Lightning Roulette', 'Funky Time', 'First Person XXXtreme Lightning Roulette', 'Monopoly Roulette'],
+  'Pragmatic Play': ['Sweet Bonanza', 'Gates of Olympus', 'The Dog House', 'Gems Bonanza', 'Big Bass Bonanza', 'Sugar Rush', 'Wolf Gold'],
+  NetEnt: ['Starburst', 'Gonzo’s Quest', 'Dead or Alive 2', 'Twin Spin', 'Blood Suckers'],
+  'Play’N Go': ['Book of Dead', 'Reactoonz', 'Rise of Olympus', 'Fire Joker', 'Legacy of Dead'],
+  IGT: ['Cleopatra', 'Wheel of Fortune', 'MegaJackpots', 'Da Vinci Diamonds', 'Siberian Storm', 'Double Diamond'],
 };
 export const providerDirectory = (providersPage.sections.find(s => s.id === 'top-providers')?.items ?? []).map(item => ({
   name: item.title,
