@@ -44,6 +44,10 @@ export const paymentComparison = [
   { name: 'PayID', deposit: 'Quick transfers', withdrawal: 'Check casino terms', benefit: 'Australian bank transfers', note: 'Use a linked phone number or email.' },
   { name: 'MiFinity', deposit: 'Check casino terms', withdrawal: 'Check casino terms', benefit: 'Wallet privacy', note: 'Supports deposits, withdrawals and prepaid vouchers.' },
   { name: 'Bitcoin', deposit: 'Check casino terms', withdrawal: 'Check casino terms', benefit: 'Crypto transfers', note: 'Value can be volatile; network costs may apply.' },
+  { name: 'Neosurf', deposit: 'Check casino terms', withdrawal: 'Check alternative payout methods', benefit: 'Prepaid voucher payments', note: 'Confirm voucher acceptance and withdrawal options before depositing.' },
+  { name: 'eZeeWallet', deposit: 'Check casino terms', withdrawal: 'Check casino terms', benefit: 'E-wallet payments', note: 'Confirm supported currencies, fees and account requirements.' },
+  { name: 'PayPal', deposit: 'Check casino terms', withdrawal: 'Check casino terms', benefit: 'Familiar e-wallet option', note: 'Not available at every casino; check regional eligibility and payout support.' },
+  { name: 'Flexepin', deposit: 'Check casino terms', withdrawal: 'Check alternative payout methods', benefit: 'Prepaid budget control', note: 'Single-use cash vouchers; confirm merchant acceptance and payout options.' },
 ];
 export function selectedPayments(names: string[]) {
   return paymentComparison.filter(p => names.includes(p.name));

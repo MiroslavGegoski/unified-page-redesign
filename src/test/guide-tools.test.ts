@@ -14,6 +14,11 @@ describe('Guide tools', () => {
     expect(selectedPayments(['Visa', 'PayID']).map(p => p.name)).toEqual(['Visa', 'PayID']);
     expect(selectedPayments([])).toEqual([]);
   });
+  it('includes the four additional payment methods in comparisons', () => {
+    const names = ['Neosurf', 'eZeeWallet', 'PayPal', 'Flexepin'];
+    expect(selectedPayments(names).map(p => p.name)).toEqual(names);
+    for (const name of names) expect(selectedPayments([name]).map(p => p.name)).toEqual([name]);
+  });
   it('recommends a game type from both answers', () => {
     expect(recommendGame('cards', 'demo')?.title).toBe('Blackjack');
     expect(recommendGame('wheel', 'live')?.title).toBe('Roulette');
