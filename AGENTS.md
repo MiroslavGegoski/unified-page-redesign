@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Use TanStack Start file routes with shared guide presentation and client-safe content in src/lib; this keeps all four casino guides consistent without duplicating layout.

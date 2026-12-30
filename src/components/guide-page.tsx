@@ -40,7 +40,7 @@ export function GuidePage({ data }: { data: GuidePageData }) {
         <div className="hero-grid absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center">
-            <div className="min-w-0 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <div className="min-w-0">
               <div className="mb-8 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                 <span>Guides</span>
                 <span className="text-primary">/</span>
